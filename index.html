@@ -22,10 +22,34 @@
         </section>
 
        <section class="header__user">
-        <img src="./img/shopping-cart.svg" class="header__icon header__icon--secondary">
+        <!-- Contenedor del icono del carrito para posicionar el Badge correctamente -->
+        <div class="header__cart-container">
+            <img src="./img/shopping-cart.svg" id="open-cart-btn" class="header__icon header__icon--secondary" style="cursor: pointer;">
+            <!-- FUNCIONALIDAD 3: BADGE DEL CARRITO -->
+            <span id="cart-badge" class="cart-badge">0</span>
+        </div>
         <img src="./img/user.svg" class="header__icon">
        </section>
     </header>
+
+    <!-- FUNCIONALIDAD 1: MENÚ LATERAL DE COMPRAS (SIDEBAR) -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="sidebar-header">
+            <h2>Mi Carrito</h2>
+            <!-- Botón de cierre (X) -->
+            <button id="close-cart-btn" class="close-btn">&times;</button>
+        </div>
+        
+        <!-- Contenedor dinámico donde se renderizarán los productos -->
+        <div id="cart-items-container" class="cart-items-container">
+            <!-- JavaScript llenará este espacio automáticamente -->
+        </div>
+
+        <div class="sidebar-footer">
+            <p class="sidebar-total">Total: $<span id="cart-total">0.00</span></p>
+            <button class="checkout-btn">Proceder al pago</button>
+        </div>
+    </div>
 
     <main>
         <section class="products__new">
@@ -33,42 +57,50 @@
             <button class="products__btn-new">Conoce nuestros nuevos productos</button> 
         </section>
 
+        <!-- Se añaden atributos data-* y precios simulados a tus productos disponibles -->
         <article class="products">
-            <section class="products__items">
+            <section class="products__items" data-id="1" data-name="Abrigo navideño" data-price="25.00">
                 <img src="./img/abrigo reno.jpg" class="products__img">
                 <p class="products__title">Abrigo navideño</p>
-                <button class="products__btn">Comprar</button>
+                <p class="products__price-display">$25.00</p>
+                <!-- FUNCIONALIDAD 2: BOTÓN AGREGAR AL CARRITO -->
+                <button class="products__btn add-to-cart-btn">Comprar</button>
             </section>
 
-            <section class="products__items">
+            <section class="products__items" data-id="2" data-name="Hermosos accesorios" data-price="12.50">
                 <img src="./img/accesorios.jpg" class="products__img">
                 <p class="products__title">Hermosos accesorios</p>
-                <button class="products__btn">Comprar</button>
+                <p class="products__price-display">$12.50</p>
+                <button class="products__btn add-to-cart-btn">Comprar</button>
             </section>
 
+            <!-- Este producto permanece inactivo ya que se encuentra agotado -->
             <section class="products__items">
                 <img src="./img/bozales.jpg" class="products__img">
                 <p class="products__title">Bozales cualquier tamaño</p>
                 <button class="products__btn products__btn--spent">Agotado</button>
             </section>
 
-            <section class="products__items">
+            <section class="products__items" data-id="3" data-name="Collares" data-price="15.00">
                 <img src="./img/collares con adornos.jpg" class="products__img">
                 <p class="products__title">Collares</p>
-                <button class="products__btn">Comprar</button>
+                <p class="products__price-display">$15.00</p>
+                <button class="products__btn add-to-cart-btn">Comprar</button>
             </section>
 
-              <section class="products__items">
+            <section class="products__items" data-id="4" data-name="Sueteres varias tallas" data-price="18.00">
                 <img src="./img/sueteres.jpg" class="products__img">
                 <p class="products__title">Sueteres varias tallas</p>
+                <p class="products__price-display">$18.00</p>
                 <!--Cambio 1, producto agotado a producto disponible-->
-                <button class="products__btn">Comprar</button>
+                <button class="products__btn add-to-cart-btn">Comprar</button>
             </section>
 
-              <section class="products__items">
+            <section class="products__items" data-id="5" data-name="Ropa en varios colores y diseños" data-price="22.00">
                 <img src="./img/vestidito azul.jpg" class="products__img">
                 <p class="products__title">Ropa en varios colores y diseños</p>
-                <button class="products__btn">Comprar</button>
+                <p class="products__price-display">$22.00</p>
+                <button class="products__btn add-to-cart-btn">Comprar</button>
             </section>
 
         </article>     
@@ -83,10 +115,12 @@
              <!--Cambio 4, se agrega al footer dirección de correo electrónico-->
              <a href="emailto=mvz_garcia@gmail.com">Correo Electrónico</a>
           </div>
-          <p class="footer-copyright">© 2025 Mi Sitio Web. Todos los derechos reservados.</p>
+          <p class="footer-copyright">© 2026 Mi Sitio Web. Todos los derechos reservados.</p>
 
         </div>
     </footer>
 
+    <!-- Recuerda enlazar tu archivo JavaScript antes del cierre del body -->
+    <script src="./main.js/main.js"></script>
 </body>
 </html>
